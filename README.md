@@ -16,7 +16,7 @@ A beginner-friendly AI chat application built with Python, Streamlit, and the Op
 ## 1. Requirements
 
 - Python 3.10 or newer
-- An OpenAI API key with API access and billing configured
+- A Groq API key (`GROQ_API_KEY`)
 - Internet connection
 
 ## 2. Install and run locally
@@ -34,7 +34,7 @@ Copy-Item .env.example .env
 Open `.env` in a text editor and replace the placeholder with your API key:
 
 ```text
-OPENAI_API_KEY=your_real_api_key
+GROQ_API_KEY=your_real_api_key
 ```
 
 Do not share this key or upload `.env` to GitHub.
@@ -62,7 +62,7 @@ streamlit run app.py
 ## 3. How the application works
 
 1. `python-dotenv` loads the API key from `.env`.
-2. The OpenAI client authenticates using `OPENAI_API_KEY`.
+2. The OpenAI client connects to Groq (`https://api.groq.com/openai/v1`) and authenticates using `GROQ_API_KEY`.
 3. Streamlit stores the conversation in `st.session_state`.
 4. Each API request includes a system message and the conversation messages.
 5. The selected model generates an answer.
@@ -100,7 +100,7 @@ One straightforward option is Streamlit Community Cloud:
 5. Add:
 
 ```toml
-OPENAI_API_KEY = "your_real_api_key"
+GROQ_API_KEY = "your_real_api_key"
 ```
 
 6. Deploy and test the public URL.
